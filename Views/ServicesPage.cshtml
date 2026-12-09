@@ -1,0 +1,105 @@
+﻿@using Umbraco.Cms.Web.Common.PublishedModels;
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<ContentModels.ServicesPage>
+@using ContentModels = Umbraco.Cms.Web.Common.PublishedModels;
+@{
+	Layout = "Main.cshtml";
+}
+
+<div class="wrap ph">
+	<h1>Printing and workshops</h1>
+	<p>We print for illustrators, bands, schools and small shops, and teach anyone who wants to learn. Here is how a job runs and what it costs.</p>
+</div>
+<div class="pnk">
+	<div class="wrap sec">
+		<ol class="route">
+			<li>
+				<h3>Send files</h3>
+				<p>Email your artwork, or bring drawings and we scan them.</p>
+			</li>
+			<li>
+				<h3>Proof</h3>
+				<p>We print a test sheet, usually the same day, and you approve the colours.</p>
+			</li>
+			<li>
+				<h3>Print</h3>
+				<p>Runs of 50 to 500 sheets are ready in one to three days.</p>
+			</li>
+			<li>
+				<h3>Collect</h3>
+				<p>Pick it up at the studio, or we post it to you.</p>
+			</li>
+		</ol>
+	</div>
+</div>
+<div class="wrap sec">
+	<div class="head">
+		<h2>Prices</h2>
+		<p class="sm">Prices include tax.</p>
+	</div>
+	<table class="rates">
+		<thead>
+			<tr>
+				<th scope="col">Service</th>
+				<th scope="col">Details</th>
+				<th scope="col">Price</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr class="grp">
+				<th scope="rowgroup" colspan="3">Printing</th>
+			</tr>
+			<tr>
+				<th scope="row">A4, one colour</th>
+				<td>Per sheet, on 80 to 120 g recycled paper</td>
+				<td>$0.20</td>
+			</tr>
+			<tr>
+				<th scope="row">A4, two colours</th>
+				<td>Per sheet, both inks in one pass</td>
+				<td>$0.35</td>
+			</tr>
+			<tr>
+				<th scope="row">A3, two colours</th>
+				<td>Per sheet, both inks in one pass</td>
+				<td>$0.60</td>
+			</tr>
+			<tr>
+				<th scope="row">Master</th>
+				<td>One-off setup for each colour of each design</td>
+				<td>$6</td>
+			</tr>
+			<tr>
+				<th scope="row">Fold, stitch and trim</th>
+				<td>Per zine, up to 40 pages</td>
+				<td>$0.15</td>
+			</tr>
+			<tr class="grp">
+				<th scope="rowgroup" colspan="3">Workshops</th>
+			</tr>
+			<tr>
+				<th scope="row">Intro to riso</th>
+				<td>Saturday morning, 3 hours, 8 seats</td>
+				<td>$65</td>
+			</tr>
+			<tr>
+				<th scope="row">Zine weekend</th>
+				<td>Saturday and Sunday, make and print a 16-page zine</td>
+				<td>$140</td>
+			</tr>
+			<tr>
+				<th scope="row">Colour separation</th>
+				<td>Thursday evening, 2 hours, bring your drawings</td>
+				<td>$45</td>
+			</tr>
+			<tr class="grp">
+				<th scope="rowgroup" colspan="3">Open studio</th>
+			</tr>
+			<tr>
+				<th scope="row">Membership</th>
+				<td>Use the machines on open days after a 1-hour induction. Ink and paper at cost.</td>
+				<td>$50 a month</td>
+			</tr>
+		</tbody>
+	</table>
+	<p class="acts mt"><a class="btn" href="/contact">Book a workshop or ask for a quote</a></p>
+</div>

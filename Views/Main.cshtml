@@ -1,0 +1,40 @@
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage
+@{
+Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    @await Html.PartialAsync("metaData")
+    <link rel="stylesheet" href="/css/styles.css" asp-append-version="true" />
+</head>
+
+<body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+        <defs>
+            <pattern id="hb" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(15)">
+                <circle cx="3.5" cy="3.5" r="2.1" class="kb" />
+            </pattern>
+            <pattern id="hp" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(75)">
+                <circle cx="3.5" cy="3.5" r="2.1" class="kp" />
+            </pattern>
+            <pattern id="hy" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <circle cx="3.5" cy="3.5" r="2.5" class="ky" />
+            </pattern>
+            <pattern id="sb" width="12" height="12" patternUnits="userSpaceOnUse">
+                <rect width="12" height="5" class="kb" />
+            </pattern>
+        </defs>
+    </svg>
+
+    @await Html.PartialAsync("mainNavigation")
+    <main>
+        @RenderBody()
+    </main>
+    @await Html.PartialAsync("footer")
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+
+</html>

@@ -1,0 +1,99 @@
+﻿@using Umbraco.Cms.Web.Common.PublishedModels;
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<ContentModels.AboutPage>
+@using ContentModels = Umbraco.Cms.Web.Common.PublishedModels;
+@{
+	Layout = "Main.cshtml";
+}
+
+<div class="wrap ph">
+	<h1>About the studio</h1>
+	<p>A print room, a classroom and a small gallery, all in one long room in the old rope works.</p>
+</div>
+<div class="yel">
+	<div class="fig" role="img" aria-label="Drawing of the studio's two-drum risograph duplicator, with a pink and a blue ink drum, paper stacked beside it and a fresh print leaning on its side">
+		<svg viewBox="0 0 900 340" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false">
+			<ellipse cx="470" cy="320" rx="300" ry="12" class="hb" />
+			<rect x="160" y="276" width="114" height="14" class="ln" />
+			<rect x="154" y="290" width="122" height="14" class="ln" />
+			<rect x="162" y="304" width="110" height="14" class="ln" />
+			<rect x="300" y="226" width="296" height="92" class="hb" />
+			<rect x="445" y="238" width="6" height="72" class="pa" />
+			<path class="hb" d="M280 112L300 88H636L616 112Z" />
+			<rect x="280" y="112" width="336" height="118" rx="6" class="kb" />
+			<path class="kb" d="M616 112L636 88V206L616 230Z" />
+			<path class="hb" d="M616 112L636 88V206L616 230Z" />
+			<path class="kb" d="M280 186L214 172V180L280 198Z" />
+			<rect x="312" y="134" width="200" height="72" rx="6" class="pa" />
+			<rect x="324" y="148" width="86" height="44" rx="22" class="kp" />
+			<rect x="336" y="156" width="62" height="6" rx="3" class="pa" />
+			<rect x="416" y="148" width="86" height="44" rx="22" class="kb" />
+			<rect x="428" y="156" width="62" height="6" rx="3" class="pa" />
+			<rect x="532" y="134" width="64" height="46" rx="4" class="pa" />
+			<circle cx="550" cy="157" r="7" class="ky" />
+			<circle cx="574" cy="157" r="7" class="kp" />
+			<g transform="rotate(-7 652 318)">
+				<rect x="652" y="186" width="96" height="132" class="ln" />
+				<circle cx="700" cy="232" r="22" class="kp" />
+				<path class="kb" d="M660 288C680 264 700 268 718 280C726 274 734 274 740 278V310H660Z" />
+			</g>
+		</svg>
+	</div>
+</div>
+<div class="wrap">
+	<div class="facts">
+		<div><b>2019</b><span class="sm">The year we opened</span></div>
+		<div><b>2</b><span class="sm">Duplicators, one with two drums</span></div>
+		<div><b>14</b><span class="sm">Ink colours on the shelf</span></div>
+		<div><b>150</b><span class="sm">Sheets a minute, flat out</span></div>
+	</div>
+</div>
+<div class="wrap sec cols">
+	<div>
+		<h2>Our story</h2>
+		<p>Mira and Jonas met at a zine fair, both wanting a printer they could stand next to. They bought a used single-drum machine, rented a corner of the old rope works and printed for anyone who asked.</p>
+		<p>The work grew to fill the room. A two-drum machine came next, so blue and pink could go down in one pass. Ada joined in 2022 to look after the editions, and the wall of prints became a small gallery.</p>
+	</div>
+	<div>
+		<h2>How riso works</h2>
+		<dl class="how">
+			<dt>One stencil per colour</dt>
+			<dd>A thermal head burns each layer of your artwork into a thin master, which wraps around its own ink drum.</dd>
+			<dt>Inks that mix on paper</dt>
+			<dd>Soy-based riso inks are translucent, so blue printed over pink turns a deep violet.</dd>
+			<dt>Never quite the same twice</dt>
+			<dd>Each colour can drift a hair between sheets. That small shift is part of the look.</dd>
+		</dl>
+	</div>
+</div>
+<div class="wrap sec flush">
+	<h2>The people</h2>
+	<ul class="team">
+		<li><svg viewBox="0 0 64 48" aria-hidden="true" focusable="false">
+				<circle cx="22" cy="24" r="20" class="kb" />
+				<circle cx="42" cy="24" r="20" class="kp" />
+			</svg>
+			<div>
+				<h3>Mira Holt</h3>
+				<p class="sm">Co-founder, runs the print room</p>
+			</div>
+		</li>
+		<li><svg viewBox="0 0 64 48" aria-hidden="true" focusable="false">
+				<circle cx="22" cy="24" r="20" class="kp" />
+				<circle cx="42" cy="24" r="20" class="ky" />
+			</svg>
+			<div>
+				<h3>Jonas Vik</h3>
+				<p class="sm">Co-founder, teaches the workshops</p>
+			</div>
+		</li>
+		<li><svg viewBox="0 0 64 48" aria-hidden="true" focusable="false">
+				<circle cx="22" cy="24" r="20" class="ky" />
+				<circle cx="42" cy="24" r="20" class="hb" />
+			</svg>
+			<div>
+				<h3>Ada Okafor</h3>
+				<p class="sm">Looks after the editions and the wall</p>
+			</div>
+		</li>
+	</ul>
+</div>

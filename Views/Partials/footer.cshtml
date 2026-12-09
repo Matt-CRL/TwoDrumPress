@@ -1,0 +1,25 @@
+@inherits UmbracoViewPage
+
+<footer class="foot">
+    <div class="wrap sec cta">
+        <div>
+            <h2>Got something to print?</h2>
+            <p>Send us your files or drop by the studio, and we will help you get it onto paper.</p>
+        </div>
+        <div class="acts">
+            <a class="btn y" href="/services">Get a price</a>
+            <a class="btn gh" href="/contact">Plan a visit</a>
+        </div>
+    </div>
+    <div class="wrap fine">
+        <nav aria-label="Footer">
+            <a href="/">Home</a>
+            <a href="/about">About</a>
+            <a href="/services">Services</a>
+            <a href="/gallery">Gallery</a>
+            <a href="/contact">Contact</a>
+        </nav>
+        <span>48 Ropewalk Lane, Harbour District. <a href="mailto:hello@twodrum.example">hello@twodrum.example</a></span>
+        <span>© @DateTime.Now.Year @Umbraco.GetDictionaryValue("Footer.Copyright", "Two Drum Press")</span>
+    </div>
+</footer>

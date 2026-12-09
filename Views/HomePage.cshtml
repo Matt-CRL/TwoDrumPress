@@ -1,0 +1,146 @@
+﻿@using Umbraco.Cms.Web.Common.PublishedModels;
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<ContentModels.HomePage>
+@using ContentModels = Umbraco.Cms.Web.Common.PublishedModels;
+@{
+Layout = "Main.cshtml";
+}
+
+<div class="wrap hero">
+	<h1 class="name">Two Drum Press</h1>
+	<div class="lead">
+		<div>
+			<p>A small risograph print studio. We print zines, posters and art prints in two colours, teach weekend
+				workshops, and keep a wall of prints you can take home.</p>
+			<p class="sm">Sample site: the studio, its people, prints, prices and contact details are made up.</p>
+		</div>
+		<div class="acts"><a class="btn" href="/gallery">See the prints</a><a class="btn alt" href="/contact">Plan a visit</a></div>
+
+	</div>
+	<div class="pbox">
+		<div class="print" role="img" aria-label="A two-colour print of a harbour at dusk: a pink sun over blue hills, a small sailing boat and a striped sea">
+			<svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+				<defs>
+					<path id="gull" d="M0 0q9-9 18 0q9-9 18 0q-9-3-18 5q-9-8-18-5z" />
+				</defs>
+				<circle cx="770" cy="200" r="196" class="hp" />
+				<circle cx="770" cy="200" r="126" class="kp" />
+				<path class="hb" d="M0 248C140 186 290 200 410 236C530 166 670 160 830 218C950 180 1080 186 1200 206V316H0Z" />
+				<path class="kb" d="M0 290C110 232 250 222 372 278C440 306 530 314 650 316H0Z" />
+				<path class="kb" d="M880 316C960 266 1080 258 1200 274V316Z" />
+				<rect y="316" width="1200" height="104" class="sb" />
+				<g class="kp">
+					<rect x="700" y="327" width="140" height="7" />
+					<rect x="716" y="347" width="108" height="7" />
+					<rect x="732" y="367" width="76" height="7" />
+					<rect x="746" y="387" width="48" height="7" />
+				</g>
+				<path class="kp" d="M536 308H578V240Z" />
+				<path class="kb" d="M512 311H600L586 328H526Z" />
+				<g class="kb">
+					<use href="#gull" x="560" y="122" />
+					<use href="#gull" x="606" y="96" />
+					<use href="#gull" x="1010" y="150" />
+				</g>
+			</svg>
+		</div>
+		<p class="cap sm"><span>This season's poster: Harbour at dusk, by Lene Sørby.</span><a href="/gallery">Every
+				print on the wall</a></p>
+	</div>
+</div>
+<div class="wrap sec">
+	<h2>What we do</h2>
+	<div class="three">
+		<div><svg viewBox="0 0 72 52" aria-hidden="true" focusable="false">
+				<rect x="4" y="12" width="40" height="36" class="kb" />
+				<rect x="26" y="4" width="40" height="36" class="kp" />
+			</svg>
+			<h3>Print</h3>
+			<p>Two-colour risograph printing for zines, posters, flyers and art prints, with help splitting your
+				artwork into colours.</p><a href="/services">Prices and turnaround</a>
+		</div>
+		<div><svg viewBox="0 0 72 52" aria-hidden="true" focusable="false">
+				<circle cx="24" cy="26" r="20" class="kp" />
+				<circle cx="48" cy="26" r="20" class="hb" />
+			</svg>
+			<h3>Teach</h3>
+			<p>Weekend workshops for beginners and illustrators, from a first print to a finished zine.</p><a href="/services">Workshops</a>
+		</div>
+		<div><svg viewBox="0 0 72 52" aria-hidden="true" focusable="false">
+				<path d="M6 50A30 30 0 0 1 66 50Z" class="ky" />
+				<path d="M20 50A16 16 0 0 1 52 50Z" class="kp" />
+			</svg>
+			<h3>Show</h3>
+			<p>A wall of editions by local artists, printed here and changed with the seasons.</p><a href="/gallery">The print wall</a>
+		</div>
+	</div>
+</div>
+<div class="wrap sec flush">
+	<div class="head">
+		<h2>On the wall now</h2><a href="/gallery">All prints</a>
+	</div>
+	<ul class="grid">
+		<li class="pr"><a class="tile" href="/gallery#evening-hills" aria-label="Evening hills, see it on the print wall"><svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+					<rect class="pa" width="300" height="400" /><svg x="18" y="18" width="264" height="364" viewBox="0 0 264 364">
+						<circle class="hp" cx="104.9" cy="94.5" r="108.4" />
+						<circle class="kp" cx="104.9" cy="94.5" r="76.4" />
+						<path class="hb" d="M0 196.5C65.9 140 163.6 222.5 264 165.3V364H0Z" />
+						<path class="kb" d="M0 243.5C75.7 201.3 159 269.5 264 200V364H0Z" />
+						<path class="kp" d="M0 303.2C59.1 263.5 150.9 329.2 264 253.8V364H0Z" />
+					</svg>
+				</svg></a>
+			<h3>Evening hills</h3>
+			<p class="sm">Lene Sørby</p>
+			<p class="meta sm"><span>A3, blue and fluoro pink</span><b class="nw">$38</b></p>
+		</li>
+		<li class="pr"><a class="tile" href="/gallery#quarter-turns" aria-label="Quarter turns, see it on the print wall"><svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+					<rect class="pa" width="300" height="400" /><svg x="18" y="18" width="264" height="364" viewBox="0 0 264 364">
+						<path class="hp" transform="rotate(180 44 50)" d="M0 94a44 44 0 0 1 88 0z" />
+						<path class="kp" transform="rotate(180 132 50)" d="M88 94a44 44 0 0 1 88 0z" />
+						<circle class="kp" cx="220" cy="50" r="31.7" />
+						<path class="kp" transform="rotate(0 44 138)" d="M0 182a44 44 0 0 1 88 0z" />
+						<circle class="kp" cx="132" cy="138" r="31.7" />
+						<path class="kp" transform="rotate(180 220 138)" d="M176 94h88a88 88 0 0 1 -88 88z" />
+						<circle class="kp" cx="44" cy="226" r="31.7" />
+						<path class="kp" transform="rotate(90 132 226)" d="M88 270a44 44 0 0 1 88 0z" />
+						<path class="kb" transform="rotate(90 220 226)" d="M176 182h88a88 88 0 0 1 -88 88z" />
+						<rect class="kp" x="19.4" y="289.4" width="49.3" height="49.3" transform="rotate(45 44 314)" />
+						<path class="kp" transform="rotate(180 132 314)" d="M88 270h88a88 88 0 0 1 -88 88z" />
+						<path class="hp" transform="rotate(0 220 314)" d="M176 358a44 44 0 0 1 88 0z" />
+						<circle class="hp" cx="115.3" cy="153.3" r="83.9" />
+					</svg>
+				</svg></a>
+			<h3>Quarter turns</h3>
+			<p class="sm">Yui Tanaka</p>
+			<p class="meta sm"><span>A3, blue and fluoro pink</span><b class="nw">$32</b></p>
+		</li>
+		<li class="pr"><a class="tile" href="/gallery#ampersand" aria-label="Ampersand, see it on the print wall"><svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+					<rect class="pa" width="300" height="400" /><svg x="18" y="18" width="264" height="364" viewBox="0 0 264 364">
+						<circle class="hp" cx="163" cy="177.4" r="106.2" /><text class="kb" x="132" y="292" text-anchor="middle">&amp;</text><text class="kp" x="142.4" y="299.4" text-anchor="middle">&amp;</text>
+					</svg>
+				</svg></a>
+			<h3>Ampersand</h3>
+			<p class="sm">Jonas Vik</p>
+			<p class="meta sm"><span>A3, blue and fluoro pink</span><b class="nw">$30</b></p>
+		</li>
+		<li class="pr"><a class="tile" href="/gallery#window-plant" aria-label="Window plant, see it on the print wall"><svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+					<rect class="pa" width="300" height="400" /><svg x="18" y="18" width="264" height="364" viewBox="0 0 264 364">
+						<circle class="hb" cx="121" cy="78.7" r="52.3" />
+						<ellipse class="hy" cx="132" cy="182.9" rx="15.1" ry="79.1" transform="rotate(-67.6 132 262)" />
+						<ellipse class="ky" cx="132" cy="213.6" rx="19.8" ry="48.4" transform="rotate(-44.9 132 262)" />
+						<ellipse class="ky" cx="132" cy="211.7" rx="17.8" ry="50.3" transform="rotate(-35.4 132 262)" />
+						<ellipse class="hy" cx="132" cy="188.4" rx="14.8" ry="73.6" transform="rotate(-13.6 132 262)" />
+						<ellipse class="ky" cx="132" cy="206" rx="19" ry="56" transform="rotate(-3.4 132 262)" />
+						<ellipse class="ky" cx="132" cy="176.4" rx="13.6" ry="85.6" transform="rotate(14.1 132 262)" />
+						<ellipse class="hy" cx="132" cy="180.6" rx="13.1" ry="81.4" transform="rotate(30.7 132 262)" />
+						<ellipse class="ky" cx="132" cy="180.3" rx="13.4" ry="81.7" transform="rotate(51.2 132 262)" />
+						<ellipse class="ky" cx="132" cy="185" rx="13" ry="77" transform="rotate(65 132 262)" />
+						<path class="kb" d="M76 270H188L174 358H90Z" />
+						<rect class="kb" x="68" y="256" width="128" height="22" />
+					</svg>
+				</svg></a>
+			<h3>Window plant</h3>
+			<p class="sm">Kofi Mensah</p>
+			<p class="meta sm"><span>A3, yellow and blue</span><b class="nw">$36</b></p>
+		</li>
+	</ul>
+</div>
