@@ -1,0 +1,19 @@
+@inherits UmbracoViewPage
+@{
+    var pageHeader = Model as IPageHeaderProperties;
+    var heading = !string.IsNullOrWhiteSpace(pageHeader?.PageHeading) ? pageHeader.PageHeading : Model.Name;
+    var intro = pageHeader?.PageIntro;
+}
+
+@if(pageHeader != null)
+{
+    <div class="wrap ph">
+        <h1>@heading</h1>
+        @if(!string.IsNullOrWhiteSpace(intro))
+        {
+            <p>@intro</p>
+        }
+    </div>
+}
+
+

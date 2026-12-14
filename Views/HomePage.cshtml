@@ -48,31 +48,7 @@ Layout = "Main.cshtml";
 	</div>
 </div>
 <div class="wrap sec">
-	<h2>What we do</h2>
-	<div class="three">
-		<div><svg viewBox="0 0 72 52" aria-hidden="true" focusable="false">
-				<rect x="4" y="12" width="40" height="36" class="kb" />
-				<rect x="26" y="4" width="40" height="36" class="kp" />
-			</svg>
-			<h3>Print</h3>
-			<p>Two-colour risograph printing for zines, posters, flyers and art prints, with help splitting your
-				artwork into colours.</p><a href="/services">Prices and turnaround</a>
-		</div>
-		<div><svg viewBox="0 0 72 52" aria-hidden="true" focusable="false">
-				<circle cx="24" cy="26" r="20" class="kp" />
-				<circle cx="48" cy="26" r="20" class="hb" />
-			</svg>
-			<h3>Teach</h3>
-			<p>Weekend workshops for beginners and illustrators, from a first print to a finished zine.</p><a href="/services">Workshops</a>
-		</div>
-		<div><svg viewBox="0 0 72 52" aria-hidden="true" focusable="false">
-				<path d="M6 50A30 30 0 0 1 66 50Z" class="ky" />
-				<path d="M20 50A16 16 0 0 1 52 50Z" class="kp" />
-			</svg>
-			<h3>Show</h3>
-			<p>A wall of editions by local artists, printed here and changed with the seasons.</p><a href="/gallery">The print wall</a>
-		</div>
-	</div>
+	@await Html.GetBlockGridHtmlAsync(Model.MainContent)
 </div>
 <div class="wrap sec flush">
 	<div class="head">

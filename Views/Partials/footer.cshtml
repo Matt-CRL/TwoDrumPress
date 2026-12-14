@@ -1,4 +1,10 @@
 @inherits UmbracoViewPage
+@{
+    var siteSettings = Model.GetSiteSettings();
+    var StudioEmail = !string.IsNullOrWhiteSpace(siteSettings?.StudioEmail) ? siteSettings.StudioEmail : "hello@twodrum.example";
+    var StudioAddress = !string.IsNullOrWhiteSpace(siteSettings?.StudioAddress) ? siteSettings.StudioAddress : "48 Ropewalk Lane, Harbour District";
+}
+
 
 <footer class="foot">
     <div class="wrap sec cta">
@@ -19,7 +25,7 @@
             <a href="/gallery">Gallery</a>
             <a href="/contact">Contact</a>
         </nav>
-        <span>48 Ropewalk Lane, Harbour District. <a href="mailto:hello@twodrum.example">hello@twodrum.example</a></span>
+        <span>@StudioAddress. <a href="mailto:@StudioEmail">@StudioEmail</a></span>
         <span>© @DateTime.Now.Year @Umbraco.GetDictionaryValue("Footer.Copyright", "Two Drum Press")</span>
     </div>
 </footer>

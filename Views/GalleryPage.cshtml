@@ -5,10 +5,7 @@
 	Layout = "Main.cshtml";
 }
 
-<div class="wrap ph">
-	<h1>Prints on the wall</h1>
-	<p>Editions printed here this season by artists from the neighbourhood. Prints are unframed and sold at the studio during opening hours.</p>
-</div>
+@await Html.PartialAsync("pageHeader")
 <div class="wrap sec flush">
 	<div class="chips" role="group" aria-label="Show prints by theme" hidden><button type="button" data-c="all" aria-pressed="true">All<span>12</span></button><button type="button" data-c="Landscapes" aria-pressed="false">Landscapes<span>4</span></button><button type="button" data-c="Shapes" aria-pressed="false">Shapes<span>4</span></button><button type="button" data-c="Letters" aria-pressed="false">Letters<span>2</span></button><button type="button" data-c="Plants" aria-pressed="false">Plants<span>2</span></button></div>
 	<ul class="grid gal" id="wall">

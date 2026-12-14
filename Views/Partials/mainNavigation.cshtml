@@ -1,16 +1,34 @@
+@inherits UmbracoViewPage
+@{
+    var homePage = Model.GetHomePage();
+    var siteSettings = Model.GetSiteSettings();
+    var navItems = homePage?.Children()
+        .Where(x => x.TemplateId > 0 && x.IsVisible())
+        ?? Enumerable.Empty<IPublishedContent>();
+}
+
 <header class="top">
     <div class="wrap">
-        <a class="brand" href="/"><svg viewBox="0 0 36 24" aria-hidden="true" focusable="false">
-            <circle cx="12" cy="12" r="11" class="kb" />
-            <circle cx="24" cy="12" r="11" class="kp" />
-        </svg>Two Drum Press</a>
+        <a class="brand" href="@(homePage?.Url() ?? "/")">
+            <svg viewBox="0 0 36 24" aria-hidden="true" focusable="false">
+                <circle cx="12" cy="12" r="11" class="kb" />
+                <circle cx="24" cy="12" r="11" class="kp" />
+            </svg>@(siteSettings?.SiteName ?? "Two Drum Press")
+        </a>
         <nav aria-label="Main">
             <ul class="nav">
-                <li><a href="/" aria-current="page">Home</a></li>
-                <li><a href="/about">About</a></li>
-                <li><a href="/services">Services</a></li>
-                <li><a href="/gallery">Gallery</a></li>
-                <li><a href="/contact">Contact</a></li>
+                @if (homePage != null)
+                {
+                    <li>
+                        <a href="@homePage.Url()" aria-current="@(Model.Id == homePage.Id ? "page" : null)">@homePage.Name</a>
+                    </li>
+                }
+                @foreach (var item in navItems)
+                {
+                    <li>
+                        <a href="@item.Url()" aria-current="@(Model.Id == item.Id ? "page" : null)">@item.Name</a>
+                    </li>
+                }
             </ul>
         </nav>
     </div>

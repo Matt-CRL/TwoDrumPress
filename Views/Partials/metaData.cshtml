@@ -1,7 +1,24 @@
+@inherits UmbracoViewPage
+@{
+    var siteSettings = Model.GetSiteSettings();
+    var seo = Model as ISEoproperties;
+
+    var metaTitle = !string.IsNullOrWhiteSpace(seo?.MetaTitle) ? seo.MetaTitle : Model.Name;
+    var siteName = siteSettings?.SiteName;
+    var fullTitle = string.IsNullOrWhiteSpace(siteName) ? metaTitle : $"{metaTitle} | {siteName}";
+
+    var index = seo?.IsIndexable == false ? "noindex" : "index";
+    var follow = seo?.IsFollowable == false ? "nofollow" : "follow";
+}
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Two Drum Press</title>
-<meta name="description" content="A small risograph print studio: two-colour printing, weekend workshops and a wall of prints. Sample site.">
+<title>@fullTitle</title>
+@if (!string.IsNullOrWhiteSpace(seo?.MetaDescription))
+{
+    <meta name="description" content="@seo.MetaDescription">
+}
+<meta name="robots" content="@index, @follow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;display=swap">

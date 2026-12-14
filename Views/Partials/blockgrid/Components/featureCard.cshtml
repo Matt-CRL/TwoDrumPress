@@ -1,0 +1,35 @@
+@using Umbraco.Cms.Core.Models.Blocks
+@inherits UmbracoViewPage<BlockGridItem<ContentModels.FeatureCard>>
+@{
+    var card = Model.Content;
+}
+
+<div>
+    @switch (card.Icon)
+    {
+        case "print":
+            <svg viewBox="0 0 72 52" aria-hidden="true" focusable="false">
+                <rect x="4" y="12" width="40" height="36" class="kb" />
+                <rect x="26" y="4" width="40" height="36" class="kp" />
+            </svg>
+            break;
+        case "teach":
+            <svg viewBox="0 0 72 52" aria-hidden="true" focusable="false">
+                <circle cx="24" cy="26" r="20" class="kp" />
+                <circle cx="48" cy="26" r="20" class="hb" />
+            </svg>
+            break;
+        case "show":
+            <svg viewBox="0 0 72 52" aria-hidden="true" focusable="false">
+                <path d="M6 50A30 30 0 0 1 66 50Z" class="ky" />
+                <path d="M20 50A16 16 0 0 1 52 50Z" class="kp" />
+            </svg>
+            break;
+    }
+    <h3>@card.Title</h3>
+    <p>@card.Description</p>
+    @if (card.Link != null)
+    {
+        <a href="@card.Link.Url" target="@card.Link.Target">@card.Link.Name</a>
+    }
+</div>

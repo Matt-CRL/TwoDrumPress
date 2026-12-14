@@ -5,10 +5,7 @@
 	Layout = "Main.cshtml";
 }
 
-<div class="wrap ph">
-	<h1>About the studio</h1>
-	<p>A print room, a classroom and a small gallery, all in one long room in the old rope works.</p>
-</div>
+@await Html.PartialAsync("pageHeader")
 <div class="yel">
 	<div class="fig" role="img" aria-label="Drawing of the studio's two-drum risograph duplicator, with a pink and a blue ink drum, paper stacked beside it and a fresh print leaning on its side">
 		<svg viewBox="0 0 900 340" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false">
