@@ -5,46 +5,80 @@
 Layout = "Main.cshtml";
 }
 
+@{
+	var heroTitle = !string.IsNullOrWhiteSpace(Model.HeroTitle) ? Model.HeroTitle : Model.Name;
+}
+
 <div class="wrap hero">
-	<h1 class="name">Two Drum Press</h1>
+	<h1 class="name">@heroTitle</h1>
 	<div class="lead">
 		<div>
-			<p>A small risograph print studio. We print zines, posters and art prints in two colours, teach weekend
-				workshops, and keep a wall of prints you can take home.</p>
-			<p class="sm">Sample site: the studio, its people, prints, prices and contact details are made up.</p>
+			@if(!string.IsNullOrWhiteSpace(Model.HeroIntro))
+			{
+				<p>@Model.HeroIntro</p>
+			}
+			@if(!string.IsNullOrWhiteSpace(Model.HeroNote))
+			{
+				<p class="sm">@Model.HeroNote</p>	
+			}
 		</div>
-		<div class="acts"><a class="btn" href="/gallery">See the prints</a><a class="btn alt" href="/contact">Plan a visit</a></div>
-
-	</div>
-	<div class="pbox">
-		<div class="print" role="img" aria-label="A two-colour print of a harbour at dusk: a pink sun over blue hills, a small sailing boat and a striped sea">
-			<svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
-				<defs>
-					<path id="gull" d="M0 0q9-9 18 0q9-9 18 0q-9-3-18 5q-9-8-18-5z" />
-				</defs>
-				<circle cx="770" cy="200" r="196" class="hp" />
-				<circle cx="770" cy="200" r="126" class="kp" />
-				<path class="hb" d="M0 248C140 186 290 200 410 236C530 166 670 160 830 218C950 180 1080 186 1200 206V316H0Z" />
-				<path class="kb" d="M0 290C110 232 250 222 372 278C440 306 530 314 650 316H0Z" />
-				<path class="kb" d="M880 316C960 266 1080 258 1200 274V316Z" />
-				<rect y="316" width="1200" height="104" class="sb" />
-				<g class="kp">
-					<rect x="700" y="327" width="140" height="7" />
-					<rect x="716" y="347" width="108" height="7" />
-					<rect x="732" y="367" width="76" height="7" />
-					<rect x="746" y="387" width="48" height="7" />
-				</g>
-				<path class="kp" d="M536 308H578V240Z" />
-				<path class="kb" d="M512 311H600L586 328H526Z" />
-				<g class="kb">
-					<use href="#gull" x="560" y="122" />
-					<use href="#gull" x="606" y="96" />
-					<use href="#gull" x="1010" y="150" />
-				</g>
-			</svg>
+		@if(Model.HeroButtons != null && Model.HeroButtons.Any())
+		{
+			var i = 0;
+			<div class="acts">
+				@foreach(var btn in Model.HeroButtons)
+				{
+					var btnClass = i == 0 ? "btn" : "btn alt";
+					<a class="@btnClass" href="@btn.Url" target="@btn.Target">@btn.Name</a>
+					i++;
+				}
+			</div>
+		}
 		</div>
-		<p class="cap sm"><span>This season's poster: Harbour at dusk, by Lene Sørby.</span><a href="/gallery">Every
-				print on the wall</a></p>
-	</div>
+		<div class="pbox">
+			@if (Model.HeroImage != null)
+			{
+				<div class="print">
+					<img src="@Model.HeroImage.GetCropUrl(1200, 420)" alt="@Model.HeroImage.GetAltText()" style="width:100%;height:100%;object-fit:cover;display:block;" />
+				</div>
+			}
+		else
+        {
+            <div class="print" role="img" aria-label="A two-colour print of a harbour at dusk: a pink sun over blue hills, a small sailing boat and a striped sea">
+                <svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+                    <defs>
+                        <path id="gull" d="M0 0q9-9 18 0q9-9 18 0q-9-3-18 5q-9-8-18-5z" />
+                    </defs>
+                    <circle cx="770" cy="200" r="196" class="hp" />
+                    <circle cx="770" cy="200" r="126" class="kp" />
+                    <path class="hb" d="M0 248C140 186 290 200 410 236C530 166 670 160 830 218C950 180 1080 186 1200 206V316H0Z" />
+                    <path class="kb" d="M0 290C110 232 250 222 372 278C440 306 530 314 650 316H0Z" />
+                    <path class="kb" d="M880 316C960 266 1080 258 1200 274V316Z" />
+                    <rect y="316" width="1200" height="104" class="sb" />
+                    <g class="kp">
+                        <rect x="700" y="327" width="140" height="7" />
+                        <rect x="716" y="347" width="108" height="7" />
+                        <rect x="732" y="367" width="76" height="7" />
+                        <rect x="746" y="387" width="48" height="7" />
+                    </g>
+                    <path class="kp" d="M536 308H578V240Z" />
+                    <path class="kb" d="M512 311H600L586 328H526Z" />
+                    <g class="kb">
+                        <use href="#gull" x="560" y="122" />
+                        <use href="#gull" x="606" y="96" />
+                        <use href="#gull" x="1010" y="150" />
+                    </g>
+                </svg>
+            </div>
+        }
+        <p class="cap sm">
+            <span>@Model.HeroCaption</span>
+            @if (Model.HeroCaptionLink != null)
+            {
+                <a href="@Model.HeroCaptionLink.Url" target="@Model.HeroCaptionLink.Target">@Model.HeroCaptionLink.Name</a>
+            }
+        </p>
+    </div>
 </div>
+
 @await Html.GetBlockGridHtmlAsync(Model.MainContent)
