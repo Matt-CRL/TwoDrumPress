@@ -4,14 +4,16 @@
     if (Model?.Areas.Any() != true) { return; }
 }
 
-@if (!string.IsNullOrWhiteSpace(Model.Content.SectionTitle))
-{
-    <h2>@Model.Content.SectionTitle</h2>
-}
-
-<div class="three">
-    @foreach (var area in Model.Areas)
+<div class="wrap sec">
+    @if (!string.IsNullOrWhiteSpace(Model.Content.SectionTitle))
     {
-        @await Html.GetBlockGridItemAreaHtmlAsync(area)
+        <h2>@Model.Content.SectionTitle</h2>
     }
+
+    <div class="three">
+        @foreach (var area in Model.Areas)
+        {
+            @await Html.GetBlockGridItemAreaHtmlAsync(area)
+        }
+    </div>
 </div>
