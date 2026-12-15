@@ -5,10 +5,10 @@
     var grid = Model.Content;
 }
 
-<div class="wrap sec flush">
+<div class="sec flush">
 	<div class="head">
 		<h2>@grid.SectionTitle</h2>
-        @if(grid.SectionTitle != null)
+        @if(grid.ViewAllLink != null)
         {
             <a href="@grid.ViewAllLink.Url" target="@grid.ViewAllLink.Target">@grid.ViewAllLink.Name</a>
         }
