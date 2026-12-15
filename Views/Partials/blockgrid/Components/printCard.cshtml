@@ -1,0 +1,23 @@
+@using Umbraco.Cms.Core.Models.Blocks
+@inherits UmbracoViewPage<BlockGridItem<ContentModels.PrintCard>>
+
+@{
+    var card = Model.Content;
+    var url = card.Link?.Url ?? "#";
+    var alt = card.Image?.GetAltText() ?? card.Title;
+}
+
+<li class="pr">
+    <a class="tile" href="@url" target="@card.Link?.Target" aria-label="@card.Title">
+        @if(card.Image != null)
+        {
+            <img src="@card.Image.GetCropUrl(300, 400)" alt="@alt" style="width:100%;height:100%;object-fit:cover;display:block;" />
+        }
+    </a>
+	<h3>@card.Title</h3>
+	<p class="sm">@card.Artist</p>
+	<p class="meta sm">
+        <span>@card.Details</span>
+        <b class="nw">@card.Price</b>
+    </p>
+</li>

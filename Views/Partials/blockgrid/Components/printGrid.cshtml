@@ -1,0 +1,26 @@
+@using Umbraco.Cms.Core.Models.Blocks
+@inherits UmbracoViewPage<BlockGridItem<ContentModels.PrintGrid>>
+
+@{
+    var grid = Model.Content;
+}
+
+<div class="wrap sec flush">
+	<div class="head">
+		<h2>@grid.SectionTitle</h2>
+        @if(grid.SectionTitle != null)
+        {
+            <a href="@grid.ViewAllLink.Url" target="@grid.ViewAllLink.Target">@grid.ViewAllLink.Name</a>
+        }
+	</div>
+
+    @if(Model.Areas.Any())
+    {
+        <ul class="grid">
+		@foreach(var area in Model.Areas)
+        {
+            @await Html.GetBlockGridItemAreaHtmlAsync(area)
+        }
+        </ul>
+    }
+</div>

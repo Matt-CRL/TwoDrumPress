@@ -45,11 +45,7 @@
 	</div>
 </div>
 <div class="wrap sec cols">
-	<div>
-		<h2>Our story</h2>
-		<p>Mira and Jonas met at a zine fair, both wanting a printer they could stand next to. They bought a used single-drum machine, rented a corner of the old rope works and printed for anyone who asked.</p>
-		<p>The work grew to fill the room. A two-drum machine came next, so blue and pink could go down in one pass. Ada joined in 2022 to look after the editions, and the wall of prints became a small gallery.</p>
-	</div>
+	@await Html.GetBlockGridHtmlAsync(Model.MainContent)
 	<div>
 		<h2>How riso works</h2>
 		<dl class="how">
