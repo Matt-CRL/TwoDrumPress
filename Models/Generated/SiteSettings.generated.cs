@@ -50,6 +50,38 @@ namespace Umbraco.Cms.Web.Common.PublishedModels
 		// properties
 
 		///<summary>
+		/// Copyright Year
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "13.4.0+6e3a691")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		[ImplementPropertyType("copyrightYear")]
+		public virtual string CopyrightYear => global::Umbraco.Cms.Web.Common.PublishedModels.SiteSettingsProperties.GetCopyrightYear(this, _publishedValueFallback);
+
+		///<summary>
+		/// Footer CTA Buttons
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "13.4.0+6e3a691")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		[ImplementPropertyType("footerCtaButtons")]
+		public virtual global::System.Collections.Generic.IEnumerable<global::Umbraco.Cms.Core.Models.Link> FooterCtaButtons => global::Umbraco.Cms.Web.Common.PublishedModels.SiteSettingsProperties.GetFooterCtaButtons(this, _publishedValueFallback);
+
+		///<summary>
+		/// Footer CTA Heading
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "13.4.0+6e3a691")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		[ImplementPropertyType("footerCtaHeading")]
+		public virtual string FooterCtaHeading => global::Umbraco.Cms.Web.Common.PublishedModels.SiteSettingsProperties.GetFooterCtaHeading(this, _publishedValueFallback);
+
+		///<summary>
+		/// Footer CTA Text
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "13.4.0+6e3a691")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		[ImplementPropertyType("footerCtaText")]
+		public virtual string FooterCtaText => global::Umbraco.Cms.Web.Common.PublishedModels.SiteSettingsProperties.GetFooterCtaText(this, _publishedValueFallback);
+
+		///<summary>
 		/// Site Name
 		///</summary>
 		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "13.4.0+6e3a691")]

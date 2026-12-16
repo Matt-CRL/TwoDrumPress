@@ -1,31 +1,51 @@
 @inherits UmbracoViewPage
 @{
+    var homePage = Model.GetHomePage();
     var siteSettings = Model.GetSiteSettings();
+
     var StudioEmail = !string.IsNullOrWhiteSpace(siteSettings?.StudioEmail) ? siteSettings.StudioEmail : "hello@twodrum.example";
     var StudioAddress = !string.IsNullOrWhiteSpace(siteSettings?.StudioAddress) ? siteSettings.StudioAddress : "48 Ropewalk Lane, Harbour District";
+    var copyrightYear = !string.IsNullOrWhiteSpace(siteSettings?.CopyrightYear) ? siteSettings.CopyrightYear : DateTime.Now.Year.ToString();
+
+
+    var ctaHeading = !string.IsNullOrWhiteSpace(siteSettings?.FooterCtaHeading) ? siteSettings.FooterCtaHeading : "Got something to print?";
+    var ctaText = siteSettings?.FooterCtaText;
+
+    var navItems = homePage?.Children().Where(x => x.TemplateId > 0 && x.IsVisible()) ?? Enumerable.Empty<IPublishedContent>();
 }
 
 
 <footer class="foot">
     <div class="wrap sec cta">
         <div>
-            <h2>Got something to print?</h2>
-            <p>Send us your files or drop by the studio, and we will help you get it onto paper.</p>
+            <h2>@ctaHeading</h2>
+            <p>@ctaText</p>
         </div>
-        <div class="acts">
-            <a class="btn y" href="/services">Get a price</a>
-            <a class="btn gh" href="/contact">Plan a visit</a>
+        @if(siteSettings?.FooterCtaButtons != null && siteSettings.FooterCtaButtons.Any())
+        {
+            var i = 0;
+            <div class="acts">
+            @foreach(var btn in siteSettings.FooterCtaButtons)
+                {
+                    var btnClass = i == 0 ? "btn y" : "btn gh";
+                    <a class="@btnClass" href="@btn.Url" target="@btn.Target">@btn.Name</a>
+                    i++;
+                }
         </div>
+        }
     </div>
     <div class="wrap fine">
         <nav aria-label="Footer">
-            <a href="/">Home</a>
-            <a href="/about">About</a>
-            <a href="/services">Services</a>
-            <a href="/gallery">Gallery</a>
-            <a href="/contact">Contact</a>
+            @if(homePage != null)
+            {
+                <a href="@homePage.Url()">@homePage.Name</a>
+            }
+            @foreach (var item in navItems)
+            {
+                <a href="@item.Url()">@item.Name</a>
+            }
         </nav>
         <span>@StudioAddress. <a href="mailto:@StudioEmail">@StudioEmail</a></span>
-        <span>© @DateTime.Now.Year @Umbraco.GetDictionaryValue("Footer.Copyright", "Two Drum Press")</span>
+        <span>© @copyrightYear @Umbraco.GetDictionaryValue("Footer.Copyright", "Two Drum Press")</span>
     </div>
 </footer>
