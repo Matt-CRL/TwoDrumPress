@@ -1,4 +1,5 @@
-﻿@using Umbraco.Cms.Web.Common.PublishedModels;
+﻿@using Umbraco.Cms.Core.PropertyEditors
+@using Umbraco.Cms.Web.Common.PublishedModels;
 @inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<ContentModels.ServicesPage>
 @using ContentModels = Umbraco.Cms.Web.Common.PublishedModels;
 @{
@@ -6,97 +7,72 @@
 }
 
 @await Html.PartialAsync("pageHeader")
-<div class="pnk">
-	<div class="wrap sec">
-		<ol class="route">
-			<li>
-				<h3>Send files</h3>
-				<p>Email your artwork, or bring drawings and we scan them.</p>
-			</li>
-			<li>
-				<h3>Proof</h3>
-				<p>We print a test sheet, usually the same day, and you approve the colours.</p>
-			</li>
-			<li>
-				<h3>Print</h3>
-				<p>Runs of 50 to 500 sheets are ready in one to three days.</p>
-			</li>
-			<li>
-				<h3>Collect</h3>
-				<p>Pick it up at the studio, or we post it to you.</p>
-			</li>
-		</ol>
+@if(Model.WorkflowSteps != null && Model.WorkflowSteps.Any())
+{
+	<div class="pnk">
+		<div class="wrap sec">
+			<ol class="route">
+				@foreach(var item in Model.WorkflowSteps)
+				{
+					if(item.Content is ContentModels.DefinitionItem step)
+					{
+						<li>
+							<h3>@step.Term</h3>
+							<p>@step.Description</p>
+						</li>
+					}	
+				}
+			</ol>
+		</div>
 	</div>
-</div>
+}
 <div class="wrap sec">
 	<div class="head">
-		<h2>Prices</h2>
-		<p class="sm">Prices include tax.</p>
+		<h2>@(!string.IsNullOrWhiteSpace(Model.PricesHeading) ? Model.PricesHeading : "Prices")</h2>
+		@if(!string.IsNullOrWhiteSpace(Model.PricesNote))
+		{
+			<p class="sm">@Model.PricesNote</p>	
+		}
 	</div>
-	<table class="rates">
-		<thead>
-			<tr>
-				<th scope="col">Service</th>
-				<th scope="col">Details</th>
-				<th scope="col">Price</th>
-			</tr>
-		</thead>
-		<tbody>
-			<tr class="grp">
-				<th scope="rowgroup" colspan="3">Printing</th>
-			</tr>
-			<tr>
-				<th scope="row">A4, one colour</th>
-				<td>Per sheet, on 80 to 120 g recycled paper</td>
-				<td>$0.20</td>
-			</tr>
-			<tr>
-				<th scope="row">A4, two colours</th>
-				<td>Per sheet, both inks in one pass</td>
-				<td>$0.35</td>
-			</tr>
-			<tr>
-				<th scope="row">A3, two colours</th>
-				<td>Per sheet, both inks in one pass</td>
-				<td>$0.60</td>
-			</tr>
-			<tr>
-				<th scope="row">Master</th>
-				<td>One-off setup for each colour of each design</td>
-				<td>$6</td>
-			</tr>
-			<tr>
-				<th scope="row">Fold, stitch and trim</th>
-				<td>Per zine, up to 40 pages</td>
-				<td>$0.15</td>
-			</tr>
-			<tr class="grp">
-				<th scope="rowgroup" colspan="3">Workshops</th>
-			</tr>
-			<tr>
-				<th scope="row">Intro to riso</th>
-				<td>Saturday morning, 3 hours, 8 seats</td>
-				<td>$65</td>
-			</tr>
-			<tr>
-				<th scope="row">Zine weekend</th>
-				<td>Saturday and Sunday, make and print a 16-page zine</td>
-				<td>$140</td>
-			</tr>
-			<tr>
-				<th scope="row">Colour separation</th>
-				<td>Thursday evening, 2 hours, bring your drawings</td>
-				<td>$45</td>
-			</tr>
-			<tr class="grp">
-				<th scope="rowgroup" colspan="3">Open studio</th>
-			</tr>
-			<tr>
-				<th scope="row">Membership</th>
-				<td>Use the machines on open days after a 1-hour induction. Ink and paper at cost.</td>
-				<td>$50 a month</td>
-			</tr>
-		</tbody>
-	</table>
-	<p class="acts mt"><a class="btn" href="/contact">Book a workshop or ask for a quote</a></p>
+	@if(Model.PriceGroups != null && Model.PriceGroups.Any())
+	{
+		<table class="rates">
+			<thead>
+				<tr>
+					<th scope="col">Service</th>
+					<th scope="col">Details</th>
+					<th scope="col">Price</th>
+				</tr>
+			</thead>
+			<tbody>
+				@foreach(var groupItem in Model.PriceGroups)
+				{
+					if(groupItem.Content is ContentModels.PriceGroup group)
+					{
+						<tr class="grp">
+							<th scope="rowgroup" colspan="3">@group.GroupName</th>
+						</tr>
+						if(group.Items != null)
+						{
+							foreach(var rowItem in group.Items)
+							{
+								if(rowItem.Content is ContentModels.PriceRow row)
+								{
+									<tr>
+										<th scope="row">@row.Service</th>
+										<td>@row.Details</td>
+										<td>@row.Price</td>
+									</tr>
+								}
+							}
+						}
+					}
+				}
+			</tbody>
+		</table>	
+	}
+	@if(Model.CtaLink != null)
+	{
+		<p class="acts mt"><a class="btn" href="@Model.CtaLink.Url" target="@Model.CtaLink.Target">@Model.CtaLink.Name</a></p>	
+	}
 </div>
