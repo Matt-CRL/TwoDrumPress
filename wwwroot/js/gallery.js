@@ -13,7 +13,7 @@
     let list = [], cur = 0, back = null;
     const fill = () => {
         const li = list[cur];
-        A.replaceChildren(li.querySelector('.tile svg').cloneNode(true));
+        A.replaceChildren(li.querySelector('.tile svg, .tile img').cloneNode(true));
         M.replaceChildren(li.querySelector('figcaption').cloneNode(true));
         dlg.setAttribute('aria-label', li.querySelector('h3').textContent);
         C.textContent = (cur + 1) + ' of ' + list.length;
